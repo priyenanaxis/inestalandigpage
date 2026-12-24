@@ -20,3 +20,12 @@ if(C.formEndpoint){fetch(C.formEndpoint,{method:'POST',body:d,headers:{Accept:'a
 else location.href='mailto:'+C.email+'?subject=iNESTA demo request&body='+encodeURIComponent('Name: '+d.get('name')+'\nPhone: '+d.get('phone')+'\nEmail: '+d.get('email')+'\nProperty: '+d.get('property')+'\nMessage: '+d.get('message'))};
 })();
 
+
+// app flow: tabs change slowly on their own
+(function(){var sec=document.querySelector('#walkthrough'),row=sec.querySelector('.tabs'),tabs=[].slice.call(row.querySelectorAll('[role=tab]')),pans=sec.querySelectorAll('.panel'),seen=false,hold=false,timer;
+function show(i){tabs.forEach(function(x,k){x.setAttribute('aria-selected',k===i);pans[k].hidden=k!==i});row.scrollTo({left:tabs[i].offsetLeft-row.offsetLeft-(row.clientWidth-tabs[i].offsetWidth)/2,behavior:'smooth'})}
+function run(){clearInterval(timer);timer=setInterval(function(){if(!seen||hold||document.hidden)return;var i=tabs.findIndex(function(x){return x.getAttribute('aria-selected')==='true'});show((i+1)%tabs.length)},5000)}
+tabs.forEach(function(x,i){x.addEventListener('click',function(){show(i);run()})});
+sec.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hold=true});sec.addEventListener('pointerleave',function(){hold=false});
+new IntersectionObserver(function(e){seen=e[0].isIntersecting},{threshold:.2}).observe(sec);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)run()})();

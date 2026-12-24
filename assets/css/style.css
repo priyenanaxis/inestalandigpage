@@ -94,3 +94,35 @@ footer h4~.store{display:flex;width:190px;margin:0 0 12px;padding:10px 16px}
 .card,.chips li{transition:background-color .3s,transform .3s,box-shadow .3s}
 .card:hover,.chips li:hover{background:#FBEDDF}
 .card:hover i{background:#fff}
+
+/* smooth tab change */
+.tabs{position:relative}.tabs button{transition:background-color .5s,color .5s}
+.panel:not([hidden])>div:first-child{animation:soft 1s ease both}
+.panel:not([hidden]) .phone{animation:soft 1.2s .1s ease both}
+@keyframes soft{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* footer icons: brand colour on hover */
+.social a{transition:background .35s,color .35s,transform .25s}
+.social a[data-s=instagram]:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+.social a[data-s=linkedin]:hover{background:#0A66C2;color:#fff}
+.social a[data-s=whatsapp]:hover{background:#25D366;color:#fff}
+@media(prefers-reduced-motion:reduce){.panel>div,.panel .phone{animation:none!important}}
+
+/* ===== mobile polish ===== */
+h1,h2,h3,.title p{text-wrap:balance}
+@media(max-width:600px){
+html,body{overflow-x:clip}
+section:not(.hero){padding-block:44px}
+/* cards: side swipe, so the page is shorter */
+.grid.four,.grid.five{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-18px;padding:4px 18px 16px;scroll-padding-inline:18px;scrollbar-width:none}
+.grid.four>*,.grid.five>*{flex:0 0 78%;scroll-snap-align:start}
+.photo{width:100%;max-width:none;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:42% 40%}
+.tabs{justify-content:flex-start;margin-inline:-18px;padding-inline:18px;margin-bottom:22px;scrollbar-width:none}
+.tabs button{min-height:44px}
+.panel:not([hidden]){min-height:860px;align-content:start}
+.phone{width:min(230px,72vw)}
+.panel .btn{width:100%}
+input,select,textarea{font-size:16px!important}
+footer .cols{grid-template-columns:1fr 1fr;gap:28px 16px}
+footer .cols>div:first-child,footer .cols>.info,footer .cols>div:last-child{grid-column:1/-1}
+.social a{width:46px;height:46px}
+}
