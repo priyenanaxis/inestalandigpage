@@ -59,3 +59,38 @@ footer h4~.store{background:#fff;color:#1d1916;border-color:#fff;min-width:165px
 .card:hover,.chips li:hover,.btn:hover,footer h4~.store:hover,.social a:hover{transform:translateY(-4px)}.card:hover{box-shadow:0 18px 34px -20px #8a4a0c88}.marquee:hover div{animation-play-state:paused}
 @media(max-width:600px){.panel{padding:24px 18px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;translate:none}*{transition:none!important}}
+
+/* property strip */
+.marquee{background:#FFF3E8;border-block:1px solid #F6DFC8}
+.marquee span{color:#181922;font-weight:700}
+.marquee span .ic{box-sizing:content-box;width:20px;height:20px;padding:8px;border-radius:50%;background:#fff;color:#E8861F;box-shadow:0 2px 8px rgba(232,134,31,.18);}
+
+/* hero photo: whole picture, smaller */
+.photo{width:auto;max-width:58%;height:100%;object-fit:cover;object-position:center bottom}
+@media(max-width:900px){.photo{width:100%;max-width:640px;height:auto}}
+/* app flow: one phone, screens change */
+.phone{display:grid;width:250px;margin:auto;border:8px solid var(--ink);border-radius:36px;overflow:hidden;box-shadow:0 30px 50px -24px #0007;background:#faf8f4}
+.phone img{grid-area:1/1;width:100%;aspect-ratio:1080/2392;object-fit:cover;object-position:top;opacity:0;transition:opacity .5s}
+.phone img.on{opacity:1}
+/* footer spacing */
+footer{padding-top:56px}
+footer .cols{grid-template-columns:1.4fr .7fr 1.1fr 1.1fr;gap:48px;align-items:start}
+footer h4{margin:0 0 18px;line-height:28px}footer .logo{display:block;height:40px;width:auto;margin:0 0 18px}
+footer .cols p{margin:0 0 14px}footer h4~a{padding:0;margin-bottom:12px}
+footer h4~.store{display:flex;width:190px;margin:0 0 12px;padding:10px 16px}
+.copyright{margin-top:32px;text-align:center}
+@media(max-width:1000px){footer .cols{grid-template-columns:1fr 1fr;gap:36px}}
+@media(max-width:600px){footer .cols{grid-template-columns:1fr;gap:28px}}
+
+/* app flow: one row of tabs, one still screen */
+#walkthrough>.wrap{max-width:1360px}
+.tabs{flex-wrap:nowrap;justify-content:safe center;gap:6px;overflow-x:auto;padding-bottom:6px}
+.tabs button{flex:0 0 auto;white-space:nowrap;font-size:13px;padding:9px 9px;gap:6px}
+.tabs b{width:20px;height:20px;font-size:11px}
+.tabs i{display:none}
+.phone img{opacity:1;animation:none}
+
+/* card hover color */
+.card,.chips li{transition:background-color .3s,transform .3s,box-shadow .3s}
+.card:hover,.chips li:hover{background:#FBEDDF}
+.card:hover i{background:#fff}

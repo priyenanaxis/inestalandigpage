@@ -10,9 +10,9 @@ window.INESTA_CONFIG = {
 
   // ---- Contact details (DEMO – replace) ----
   email:     "info@anaxistech.com",
-  phone:     "+91 00000 00000",          // shown on the page
-  phoneRaw:  "+910000000000",            // used for the tap-to-call link
-  whatsapp:  "910000000000",             // country code + number, no "+" or spaces
+  phone:     "+91 90231 48808",          // shown on the page
+  phoneRaw:  "+919023148808",            // used for the tap-to-call link
+  whatsapp:  "919023148808",             // country code + number, no "+" or spaces
 
   // Pre-filled WhatsApp message
   whatsappMessage: "Hi Anaxistech, I would like to know more about the iNESTA app.",
@@ -23,9 +23,9 @@ window.INESTA_CONFIG = {
 
   // ---- Social media (DEMO – replace with your pages) ----
   social: {
-    instagram: "https://www.instagram.com/",
+    instagram: "https://www.instagram.com/anaxistech",
     facebook:  "https://www.facebook.com/",
-    linkedin:  "https://www.linkedin.com/",
+    linkedin:  "https://www.linkedin.com/company/anaxistech/",
     x:         "https://x.com/",
     youtube:   "https://www.youtube.com/"
   },
