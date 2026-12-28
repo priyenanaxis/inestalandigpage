@@ -1,9 +1,21 @@
 (function(){
 var C=window.INESTA_CONFIG||{},all=function(s){return document.querySelectorAll(s)};
 all('[data-s]').forEach(function(a){var k=a.dataset.s,u=k==='whatsapp'?'https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(C.whatsappMessage||''):(C[k]||(C.social||{})[k]);if(u&&u!=='#')a.href=u});
-var m=document.querySelector('#menu'),n=document.querySelector('nav');
-function set(o){n.classList.toggle('open',o);m.setAttribute('aria-expanded',o)}
-m.onclick=function(){set(!n.classList.contains('open'))};n.onclick=function(e){if(e.target.closest('a'))set(false)};
+var m=document.querySelector('#menu'),n=document.querySelector('#nav-drawer'),bd=document.querySelector('#nav-backdrop'),cl=document.querySelector('#nav-close');
+var mob=matchMedia('(max-width:1100px)'),isOpen=false,touchY=0;
+function syncAria(){if(mob.matches)n.setAttribute('aria-hidden',!isOpen);else n.removeAttribute('aria-hidden')}
+function lockScroll(o){var root=document.documentElement;if(o){var sbw=window.innerWidth-root.clientWidth;document.body.style.paddingRight=sbw>0?sbw+'px':'';root.classList.add('nav-open')}else{root.classList.remove('nav-open');document.body.style.paddingRight=''}}
+function set(o,moveFocus){if(o&&!mob.matches)return;if(o===isOpen)return;isOpen=o;n.classList.toggle('open',o);bd.classList.toggle('open',o);m.setAttribute('aria-expanded',o);bd.setAttribute('aria-hidden',!o);syncAria();lockScroll(o);if(o&&moveFocus&&cl)cl.focus({preventScroll:true});else if(!o&&moveFocus&&m)m.focus({preventScroll:true})}
+syncAria();
+m.onclick=function(e){set(!isOpen,e.detail===0)};
+if(cl)cl.onclick=function(e){set(false,e.detail===0)};
+bd.onclick=function(e){set(false,e.detail===0)};
+n.onclick=function(e){if(e.target.closest('a'))set(false)};
+document.addEventListener('keydown',function(e){if(isOpen&&e.key==='Escape')set(false,true)});
+document.addEventListener('wheel',function(e){if(!isOpen)return;if(!n.contains(e.target)||n.scrollHeight<=n.clientHeight){e.preventDefault();return}var top=n.scrollTop<=0&&e.deltaY<0,bot=n.scrollTop+n.clientHeight>=n.scrollHeight-1&&e.deltaY>0;if(top||bot)e.preventDefault()},{passive:false});
+document.addEventListener('touchstart',function(e){if(isOpen&&e.touches.length)touchY=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchmove',function(e){if(!isOpen||!e.touches.length)return;if(!n.contains(e.target)||n.scrollHeight<=n.clientHeight){e.preventDefault();return}var dy=e.touches[0].clientY-touchY,top=n.scrollTop<=0&&dy>0,bot=n.scrollTop+n.clientHeight>=n.scrollHeight-1&&dy<0;if(top||bot)e.preventDefault()},{passive:false});
+mob.addEventListener('change',function(e){if(!e.matches)set(false);syncAria()});
 var t=all('[role=tab]'),p=all('.panel');
 var cur=0,box=document.querySelector('#walkthrough'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function go(i){cur=i;t.forEach(function(x,k){x.setAttribute('aria-selected',i===k);p[k].hidden=i!==k})}
