@@ -33,11 +33,23 @@ else location.href='mailto:'+C.email+'?subject=iNESTA demo request&body='+encode
 })();
 
 
-// app flow: tabs change slowly on their own
-(function(){var sec=document.querySelector('#walkthrough'),row=sec.querySelector('.tabs'),tabs=[].slice.call(row.querySelectorAll('[role=tab]')),pans=sec.querySelectorAll('.panel'),seen=false,hold=false,timer;
+// app flow: the line under a tab fills, then the next tab opens
+(function(){var row=document.querySelector('#walkthrough .tabs'),tabs=[].slice.call(row.querySelectorAll('[role=tab]')),pans=document.querySelectorAll('#walkthrough .panel');
 function show(i){tabs.forEach(function(x,k){x.setAttribute('aria-selected',k===i);pans[k].hidden=k!==i});row.scrollTo({left:tabs[i].offsetLeft-row.offsetLeft-(row.clientWidth-tabs[i].offsetWidth)/2,behavior:'smooth'})}
-function run(){clearInterval(timer);timer=setInterval(function(){if(!seen||hold||document.hidden)return;var i=tabs.findIndex(function(x){return x.getAttribute('aria-selected')==='true'});show((i+1)%tabs.length)},5000)}
-tabs.forEach(function(x,i){x.addEventListener('click',function(){show(i);run()})});
-sec.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hold=true});sec.addEventListener('pointerleave',function(){hold=false});
-new IntersectionObserver(function(e){seen=e[0].isIntersecting},{threshold:.2}).observe(sec);
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)run()})();
+tabs.forEach(function(x,i){x.addEventListener('click',function(){show(i)});x.addEventListener('animationend',function(e){if(e.animationName==='fill')show((i+1)%tabs.length)})})})();
+
+// styled dropdown; the real select stays in the form for sending and validation
+(function(){var s=document.querySelector('#form select');if(!s)return;
+var w=document.createElement('div'),b=document.createElement('div'),l=document.createElement('ul'),opts=[].slice.call(s.options).slice(1);
+w.className='dd';b.className='dd-btn';b.tabIndex=0;l.id='dd-list';l.setAttribute('role','listbox');l.hidden=true;
+[['role','combobox'],['aria-label','Property type'],['aria-controls','dd-list'],['aria-expanded','false']].forEach(function(a){b.setAttribute(a[0],a[1])});
+s.parentNode.insertBefore(w,s);w.append(s,b,l);s.tabIndex=-1;s.setAttribute('aria-hidden','true');
+var items=opts.map(function(o){var li=document.createElement('li');li.setAttribute('role','option');li.textContent=o.text;li.onclick=function(){pick(o.value);open(false);b.focus()};l.appendChild(li);return li});
+function sync(){b.textContent=s.value||'Property type';b.classList.toggle('empty',!s.value);items.forEach(function(li,k){li.setAttribute('aria-selected',opts[k].value===s.value)})}
+function pick(v){s.value=v;w.classList.remove('bad');sync()}
+function open(v){l.hidden=!v;w.classList.toggle('open',v);b.setAttribute('aria-expanded',v)}
+b.onclick=function(){open(l.hidden)};
+b.onkeydown=function(e){var i=s.selectedIndex;if(e.key==='Enter'||e.key===' '){e.preventDefault();open(l.hidden)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();i=Math.min(opts.length,Math.max(1,i+(e.key==='ArrowDown'?1:-1)));pick(s.options[i].value)}else if(e.key==='Escape'||e.key==='Tab')open(false)};
+document.addEventListener('click',function(e){if(!w.contains(e.target))open(false)});
+s.addEventListener('invalid',function(){w.classList.add('bad')});
+s.form.addEventListener('reset',function(){setTimeout(sync)});sync()})();
