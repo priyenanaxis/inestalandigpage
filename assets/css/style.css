@@ -307,10 +307,7 @@ header .wrap,.hero .wrap,main section>.wrap,main section#walkthrough>.wrap,foote
 .dd li[aria-selected=true]::after{content:"✓";color:var(--o)}
 @media(max-width:900px){#walkthrough .panel{min-height:0}#walkthrough .tabs button{min-height:46px}}
 
-/* More logo black: property strip, icons, secondary button */
-.marquee{background:var(--ink);border-color:var(--ink)}
-.marquee span{color:#fff}
-.marquee .ic{background:#fff;color:var(--o)}
+/* More logo black: icons, secondary button */
 .card i,#demo .steps .ic{background:var(--ink);color:var(--o)}
 .card:hover i{background:var(--o);color:#fff}
 .btn.alt{background:#fff;border-color:var(--ink);color:var(--ink)}
