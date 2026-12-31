@@ -28,7 +28,7 @@ section:not(.hero){padding-block:84px}.soft{background:var(--soft)}
 .grid{display:grid;gap:18px}.four{grid-template-columns:repeat(4,1fr)}.five{grid-template-columns:repeat(5,1fr)}
 .card{background:#fff;border:1px solid #f1e2d3;border-radius:20px;padding:24px 20px}.card i{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#ffead5;color:var(--od);margin-bottom:18px}.card p{font-size:14px;color:var(--mu);margin-top:8px}
 .pills{display:flex;justify-content:center;gap:10px;margin:-18px 0 30px}.pills span{background:#fff;border-radius:99px;padding:6px 18px;font-size:14px;font-weight:500}
-.marquee{overflow:hidden;background:var(--o);color:#fff;padding:18px 0}.marquee div{display:flex;width:max-content;animation:m 35s linear infinite}.marquee span{display:flex;gap:10px;align-items:center;margin-right:44px;font:700 16px var(--h)}@keyframes m{to{transform:translateX(-50%)}}
+@keyframes m{to{transform:translateX(-50%)}}
 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:38px}.tabs button{font:500 14px Poppins;padding:10px 20px;border-radius:99px;border:1px solid #edd3ba;background:#fff;cursor:pointer}.tabs [aria-selected=true]{background:var(--ink);color:#fff}
 .panel{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;max-width:960px;margin:auto}.panel[hidden]{display:none}.panel p{color:var(--mu);margin:12px 0 18px}.panel li{display:flex;gap:12px;margin-bottom:12px}.panel li .ic{color:var(--o);margin-top:3px}.panel .btn{margin-top:14px}.panel>img{width:250px;margin:auto;border:8px solid var(--ink);border-radius:36px}
 .cta{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}.cta p{color:var(--mu);margin-top:12px}
@@ -57,14 +57,10 @@ footer h4~.store{background:#fff;color:#1d1916;border-color:#fff;min-width:165px
 .copy>*{animation:up .7s both}.copy>:nth-child(2){animation-delay:.1s}.copy>:nth-child(3){animation-delay:.2s}.copy>:nth-child(4){animation-delay:.3s}.copy>:nth-child(5){animation-delay:.4s}@keyframes up{from{opacity:0;translate:0 22px}}
 .photo{animation:zoom 1.4s ease-out both}@keyframes zoom{from{opacity:0;scale:1.06}}
 .rv{opacity:0;translate:0 28px}.rv,.card,.chips li,.btn{transition:opacity .6s,translate .6s,transform .25s,box-shadow .25s,background .25s}.rv.in{opacity:1;translate:0 0}
-.card:hover,.chips li:hover,.btn:hover,footer h4~.store:hover,.social a:hover{transform:translateY(-4px)}.card:hover{box-shadow:0 18px 34px -20px #8a4a0c88}.marquee:hover div{animation-play-state:paused}
+.card:hover,.chips li:hover,.btn:hover,footer h4~.store:hover,.social a:hover{transform:translateY(-4px)}.card:hover{box-shadow:0 18px 34px -20px #8a4a0c88}
 @media(max-width:600px){.panel{padding:24px 18px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;translate:none}*{transition:none!important}}
 
-/* property strip */
-.marquee{background:#FFF3E8;border-block:1px solid #F6DFC8}
-.marquee span{color:#181922;font-weight:700}
-.marquee span .ic{box-sizing:content-box;width:20px;height:20px;padding:8px;border-radius:50%;background:#fff;color:#E8861F;box-shadow:0 2px 8px rgba(232,134,31,.18);}
 
 /* hero photo: whole picture, smaller */
 .photo{width:auto;max-width:58%;height:100%;object-fit:cover;object-position:center bottom}
@@ -313,3 +309,15 @@ header .wrap,.hero .wrap,main section>.wrap,main section#walkthrough>.wrap,foote
 .btn.alt{background:#fff;border-color:var(--ink);color:var(--ink)}
 .btn.alt:hover{background:var(--ink);color:#fff}
 .title small{color:var(--ink)}
+
+/* every kind of home */
+section#homes{padding-block:56px;background:linear-gradient(#fffaf5,#fff5eb);border-block:1px solid #f6e3d0}
+.homes-head{text-align:center;margin-bottom:36px}.homes-head p{color:var(--mu);margin-top:8px}
+.homes-head h2{display:flex;align-items:center;justify-content:center;gap:24px}
+.homes-head h2::before,.homes-head h2::after{content:"";width:64px;height:2px;background:#e0a458;flex:none}
+.homes{display:flex;flex-wrap:wrap;justify-content:center;row-gap:28px}
+.homes li{flex:0 0 11.11%;display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 4px;text-align:center;font:600 14px/1.35 var(--h);border-left:1px solid #eeddcb}
+.homes li:first-child{border-left:0}
+.homes .ic{width:40px;height:40px;color:#9a5313;stroke-width:1.6}
+@media(max-width:1000px){.homes li{flex-basis:20%;border:0}}
+@media(max-width:600px){.homes li{flex-basis:33.33%;font-size:13px}.homes-head h2::before,.homes-head h2::after{display:none}}
