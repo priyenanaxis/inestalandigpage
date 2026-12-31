@@ -321,3 +321,27 @@ section#homes{padding-block:56px;background:linear-gradient(#fffaf5,#fff5eb);bor
 .homes .ic{width:40px;height:40px;color:#9a5313;stroke-width:1.6}
 @media(max-width:1000px){.homes li{flex-basis:20%;border:0}}
 @media(max-width:600px){.homes li{flex-basis:33.33%;font-size:13px}.homes-head h2::before,.homes-head h2::after{display:none}}
+
+/* faq */
+section#faq{background:linear-gradient(#fff5eb,#fffaf5)}
+.faq{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:stretch}
+.faq-side{display:flex;flex-direction:column}.faq-side>p{color:var(--mu);margin:14px 0 28px;max-width:40ch}
+.faq-help{margin-top:auto;background:#262d33;color:#fff;border-radius:24px;padding:28px}
+.faq-help p{color:#cbd0d4;font-size:14px;margin:8px 0 20px}
+.faq details{background:#fff;border:1px solid #f1e2d3;border-radius:18px;margin-bottom:14px;transition:border-color .25s,box-shadow .25s}
+.faq details:last-child{margin-bottom:0}
+.faq details[open]{border-color:var(--o);box-shadow:0 18px 34px -22px #8a4a0c88}
+.faq summary{display:flex;align-items:center;gap:16px;padding:16px 20px;font:600 16px/1.4 var(--h);cursor:pointer;list-style:none;border-radius:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{box-sizing:content-box;width:20px;height:20px;padding:11px;border-radius:12px;background:#262d33;color:var(--o);transition:background .25s,color .25s}
+.faq [open] summary .ic{background:var(--o);color:#fff}
+.faq summary span{flex:1}
+.faq summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--od);border-width:0 2px 2px 0;rotate:45deg;transition:rotate .25s}
+.faq [open] summary::after{rotate:225deg}
+.faq summary:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.faq details p{padding:0 40px 20px 78px;color:var(--mu);font-size:15px}.faq details p a{color:var(--od);text-decoration:underline}
+.faq details::details-content{height:0;overflow:hidden;transition:height .3s,content-visibility .3s allow-discrete}
+.faq details[open]::details-content{height:auto}
+:root{interpolate-size:allow-keywords}
+@media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr);gap:24px}.faq-side{display:contents}.faq-side h2,.faq-side>p{text-align:center;margin-inline:auto}.faq-side>p{margin-bottom:0;margin-top:-12px}.faq-help{order:1;text-align:center;margin-top:0}}
+@media(max-width:600px){.faq details p{padding:0 20px 20px}}
